@@ -1,0 +1,21 @@
+name: FILTERPlus
+
+options:
+  bundleIdPrefix: com.filterplus
+  deploymentTarget:
+    iOS: "17.0"
+
+targets:
+  FILTERPlus:
+    type: application
+    platform: iOS
+    sources:
+      - ContentView.swift
+      - FILTERPlusApp.swift
+    info:
+      path: Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.filterplus.browser
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
