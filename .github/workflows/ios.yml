@@ -1,0 +1,37 @@
+name: Build FILTERPlus
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build iOS app
+        run: |
+          xcodebuild \
+            -project FILTERPlus.xcodeproj \
+            -scheme FILTERPlus \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build \
+            build
+
+      - name: Save build
+        uses: actions/upload-artifact@v4
+        with:
+          name: FILTERPlus-build
+          path: build/Build/Products/Debug-iphonesimulator/FILTERPlus.app
